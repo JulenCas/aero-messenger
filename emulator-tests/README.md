@@ -1,0 +1,2 @@
+# Emulator rule tests
+Run `firebase emulators:exec --only auth,firestore,database,storage "flutter test"` for the app suite. Security scenarios to maintain: unauthenticated reads fail; members can read their direct chat; outsiders cannot; only an owner writes presence; invalid MIME/oversized media fails; direct writes and duplicate username reservations fail. Username duplication is transaction-tested in the Functions suite.

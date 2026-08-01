@@ -1,0 +1,1 @@
+{"rules":{"presence":{".read":"auth != null","$uid":{".write":"auth != null && auth.uid === $uid",".validate":"newData.hasChildren(['connected','selectedStatus','lastChanged']) && newData.child('connected').isBoolean() && newData.child('selectedStatus').val().matches(/^(connected|away|busy|offline)$/)"}}}}
