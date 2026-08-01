@@ -43,10 +43,28 @@
 					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
 					<key>UISceneStoryboardFile</key>
 					<string>Main</string>
-				</dict>
+					<key>NSCameraUsageDescription</key>
+	<string>Take photos to share in chats.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice messages and videos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos and videos to share.</string>
+</dict>
 			</array>
-		</dict>
-	</dict>
+			<key>NSCameraUsageDescription</key>
+	<string>Take photos to share in chats.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice messages and videos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos and videos to share.</string>
+</dict>
+		<key>NSCameraUsageDescription</key>
+	<string>Take photos to share in chats.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice messages and videos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos and videos to share.</string>
+</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -66,5 +84,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos to share in chats.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice messages and videos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos and videos to share.</string>
 </dict>
 </plist>
