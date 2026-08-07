@@ -27,8 +27,8 @@ Las dependencias principales son Riverpod, go_router, Firebase Auth/Firestore/RT
    firebase login:list
    dart pub global activate flutterfire_cli
    flutterfire configure --project=SU_PROJECT_ID --platforms=android,ios \
-     --android-package-name=com.example.aero_messenger \
-     --ios-bundle-id=com.example.aero_messenger
+     --android-package-name=com.julencas.aeromessenger \
+     --ios-bundle-id=com.julencas.aeromessenger
    ```
    El último comando genera `lib/firebase_options.dart`, `android/app/google-services.json` y `ios/Runner/GoogleService-Info.plist`, además de ajustar plugins nativos. Importe `DefaultFirebaseOptions.currentPlatform` en `bootstrap.dart` si FlutterFire no lo hace automáticamente.
 2. En **Authentication**, habilite Email/Password y Google. En Android registre SHA-1 y SHA-256 (`cd android && ./gradlew signingReport`) y descargue de nuevo `google-services.json`. En iOS añada el esquema `REVERSED_CLIENT_ID` que entrega Google.
@@ -65,7 +65,7 @@ Las reglas cubren autenticación, pertenencia al chat, remitente, campos mutable
 ## Traducciones, identificadores y secretos
 
 - Edite `lib/app/localization/app_es.arb` y `app_en.arb`, ejecute `flutter gen-l10n`, y no edite la salida generada.
-- Cambie el identificador provisional `com.example.aero_messenger` en `android/app/build.gradle.kts` (`namespace`/`applicationId`), paquete Kotlin, Xcode Runner (`PRODUCT_BUNDLE_IDENTIFIER`) y vuelva a ejecutar `flutterfire configure`.
+- Cambie el identificador provisional `com.julencas.aeromessenger` en `android/app/build.gradle.kts` (`namespace`/`applicationId`), paquete Kotlin, Xcode Runner (`PRODUCT_BUNDLE_IDENTIFIER`) y vuelva a ejecutar `flutterfire configure`.
 - No confirme `GoogleService-Info.plist`, `google-services.json`, `firebase_options.dart`, `.firebaserc`, service accounts, `.env`, claves APNs, keystores ni tokens App Check de debug. Revise `.gitignore` antes de conectar el proyecto.
 
 ## Limitaciones conocidas / pasos externos

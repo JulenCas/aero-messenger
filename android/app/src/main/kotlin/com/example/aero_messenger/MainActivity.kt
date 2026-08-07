@@ -1,4 +1,4 @@
-package com.example.aero_messenger
+package com.julencas.aeromessenger
 
 import io.flutter.embedding.android.FlutterActivity
 
