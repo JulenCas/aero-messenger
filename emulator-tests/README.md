@@ -1,0 +1,2 @@
+# Emulator rule tests
+Run `firebase emulators:exec --only auth,firestore,database "flutter test"` for Firebase rules. Security scenarios: unauthenticated reads fail; members can read their direct chat; outsiders cannot; only an owner writes presence; direct writes and duplicate username reservations fail. Storage authorization now lives in versioned Supabase RLS under `supabase/migrations` and must be tested against a disposable local/test Supabase database.
