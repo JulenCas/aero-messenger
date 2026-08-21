@@ -4,6 +4,25 @@ Cliente privado Android/iOS en Flutter, inspirado en Frutiger Aero y construido 
 
 > **Estado del backend:** este repositorio no contiene credenciales. La app muestra su interfaz sin Firebase en debug, pero los flujos remotos requieren ejecutar FlutterFire con un proyecto propio.
 
+## Iniciar ahora: modo UI sin bases de datos
+
+La conexión remota está **comentada y desactivada por defecto**. No necesita crear Firebase, Firestore, Realtime Database ni Supabase para revisar la navegación y el diseño:
+
+```bash
+flutter pub get
+flutter run
+```
+
+En este modo:
+
+- no se ejecuta `Firebase.initializeApp`;
+- no se inicializa Supabase;
+- login, registro, chats, conversación y ajustes usan la navegación/datos de demostración existentes;
+- elegir un avatar mantiene una previsualización local y no intenta subirlo;
+- no hacen falta `google-services.json`, `GoogleService-Info.plist`, `firebase_options.dart` ni `--dart-define`.
+
+Los bloques conservados y comentados están en `lib/app/bootstrap.dart`, `lib/features/messaging/data/media_storage_providers.dart` y `lib/features/profile/presentation/profile_screen.dart`. Cuando se quiera conectar el backend, siga las guías de Firebase y Supabase, restaure esos imports/bloques y ejecute con `--dart-define=ENABLE_BACKEND=true` además de las variables públicas de Supabase.
+
 ## Requisitos e instalación
 
 - Flutter estable y Dart incluidos en Flutter; Xcode/CocoaPods para iOS; Android Studio/JDK 17+ para Android.

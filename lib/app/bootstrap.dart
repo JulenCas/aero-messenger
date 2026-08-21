@@ -1,30 +1,42 @@
 import 'package:aero_messenger/app/app.dart';
-import 'package:aero_messenger/core/constants/supabase_config.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SupabaseConfig.validateInDebug();
-  var firebaseReady = false;
-  try {
-    await Firebase.initializeApp();
-    firebaseReady = true;
-  } on FirebaseException catch (error) {
-    if (kDebugMode) debugPrint('Firebase is not configured: ${error.code}');
-  }
-  if (SupabaseConfig.isConfigured) {
-    await Supabase.initialize(
-      url: SupabaseConfig.url,
-      anonKey: SupabaseConfig.publishableKey,
-      accessToken: () => FirebaseAuth.instance.currentUser?.getIdToken(),
-    );
-  }
-  runApp(ProviderScope(overrides: [firebaseReadyProvider.overrideWithValue(firebaseReady)], child: const AeroApp()));
+
+  // BACKEND DISABLED FOR THE UI-FIRST DEBUG PHASE.
+  //
+  // Keep this block as the single reactivation point. Once Firebase and
+  // Supabase have been configured, restore the imports below, uncomment the
+  // block and run with `--dart-define=ENABLE_BACKEND=true`.
+  //
+  // import 'package:aero_messenger/core/constants/backend_config.dart';
+  // import 'package:aero_messenger/core/constants/supabase_config.dart';
+  // import 'package:aero_messenger/firebase_options.dart';
+  // import 'package:firebase_auth/firebase_auth.dart';
+  // import 'package:firebase_core/firebase_core.dart';
+  // import 'package:supabase_flutter/supabase_flutter.dart';
+  //
+  // if (BackendConfig.enabled) {
+  //   await Firebase.initializeApp(
+  //     options: DefaultFirebaseOptions.currentPlatform,
+  //   );
+  //   SupabaseConfig.validateInDebug();
+  //   await Supabase.initialize(
+  //     url: SupabaseConfig.url,
+  //     anonKey: SupabaseConfig.publishableKey,
+  //     accessToken: () => FirebaseAuth.instance.currentUser?.getIdToken(),
+  //   );
+  // }
+
+  runApp(
+    ProviderScope(
+      overrides: [backendReadyProvider.overrideWithValue(false)],
+      child: const AeroApp(),
+    ),
+  );
 }
 
-final firebaseReadyProvider = Provider<bool>((_) => false);
+/// `false` while the application is running as a database-free UI preview.
+final backendReadyProvider = Provider<bool>((_) => false);

@@ -2,11 +2,7 @@ import 'dart:io';
 
 import 'package:aero_messenger/app/localization/app_localizations.dart';
 import 'package:aero_messenger/core/widgets/aero_widgets.dart';
-import 'package:aero_messenger/features/messaging/data/media_storage_providers.dart';
-import 'package:aero_messenger/features/messaging/domain/media_exceptions.dart';
 import 'package:aero_messenger/features/presence/domain/presence_status.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -19,13 +15,9 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  double? _uploadProgress;
-  bool _saving = false;
+  File? _previewAvatar;
 
-  Future<void> _pickAndUploadAvatar() async {
-    final user = FirebaseAuth.instance.currentUser;
-    final storage = ref.read(mediaStorageRepositoryProvider);
-    if (user == null || storage == null || _saving) return;
+  Future<void> _pickAvatarForPreview() async {
     final selected = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       imageQuality: 85,
@@ -33,45 +25,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       maxHeight: 1600,
     );
     if (selected == null || !mounted) return;
-    final mimeType = selected.mimeType ?? _mimeTypeForPath(selected.path);
-    setState(() {
-      _saving = true;
-      _uploadProgress = 0;
-    });
-    try {
-      final publicUrl = await storage.uploadAvatar(
-        file: File(selected.path),
-        uid: user.uid,
-        mimeType: mimeType,
-        onProgress: (progress) {
-          if (mounted) setState(() => _uploadProgress = progress);
-        },
-      );
-      await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
-        'avatarUrl': publicUrl,
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
-    } on MediaStorageException {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).invalidForm)),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _saving = false;
-          _uploadProgress = null;
-        });
-      }
-    }
-  }
+    setState(() => _previewAvatar = File(selected.path));
 
-  String _mimeTypeForPath(String path) {
-    final value = path.toLowerCase();
-    if (value.endsWith('.png')) return 'image/png';
-    if (value.endsWith('.webp')) return 'image/webp';
-    return 'image/jpeg';
+    // BACKEND DISABLED FOR UI PREVIEW.
+    // Restore the imports for FirebaseAuth, FirebaseFirestore,
+    // mediaStorageRepositoryProvider and MediaStorageException, then upload
+    // the selected file with the existing repository and persist avatarUrl:
+    //
+    // final user = FirebaseAuth.instance.currentUser;
+    // final storage = ref.read(mediaStorageRepositoryProvider);
+    // final publicUrl = await storage!.uploadAvatar(
+    //   file: File(selected.path),
+    //   uid: user!.uid,
+    //   mimeType: selected.mimeType ?? _mimeTypeForPath(selected.path),
+    // );
+    // await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
+    //   'avatarUrl': publicUrl,
+    //   'updatedAt': FieldValue.serverTimestamp(),
+    // });
   }
 
   @override
@@ -88,18 +59,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   button: true,
                   label: localizations.profile,
                   child: InkWell(
-                    onTap: _pickAndUploadAvatar,
+                    onTap: _pickAvatarForPreview,
                     borderRadius: BorderRadius.circular(64),
-                    child: const AeroAvatarFrame(
-                      status: PresenceStatus.connected,
-                      radius: 55,
+                    child: Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        CircleAvatar(
+                          radius: 55,
+                          backgroundImage: _previewAvatar == null
+                              ? null
+                              : FileImage(_previewAvatar!),
+                          child: _previewAvatar == null
+                              ? const Icon(Icons.person, size: 55)
+                              : null,
+                        ),
+                        const AeroStatusDot(
+                          PresenceStatus.connected,
+                          size: 20,
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                if (_uploadProgress != null) ...[
-                  const SizedBox(height: 12),
-                  LinearProgressIndicator(value: _uploadProgress),
-                ],
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: InputDecoration(labelText: localizations.displayName),
@@ -121,7 +102,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 AeroPrimaryButton(
                   label: localizations.save,
-                  onPressed: _saving ? null : () {},
+                  onPressed: () {},
                 ),
               ],
             ),

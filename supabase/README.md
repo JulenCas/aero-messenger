@@ -1,5 +1,7 @@
 # Supabase Storage para Aero Messenger
 
+> Supabase no es necesario para iniciar la UI. Su inicialización y providers remotos permanecen comentados durante la fase UI-first; `flutter run` funciona sin URL ni clave. Siga esta guía cuando vaya a reactivar las subidas reales.
+
 Supabase se usa **solo para archivos**. Firebase Authentication sigue siendo la única identidad; Firestore conserva perfiles, chats y mensajes; Realtime Database conserva presencia y FCM envía notificaciones.
 
 ## Configuración manual del Dashboard

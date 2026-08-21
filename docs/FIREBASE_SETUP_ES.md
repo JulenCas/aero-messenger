@@ -1,5 +1,7 @@
 # Configuración de Firebase y bases de datos
 
+> Esta configuración es opcional durante el desarrollo visual. El proyecto arranca con `flutter run` sin ninguna base de datos porque la inicialización remota está comentada en `lib/app/bootstrap.dart`. Complete esta guía únicamente cuando vaya a activar datos reales.
+
 Esta guía conecta **Aero Messenger** con un proyecto Firebase nuevo. La aplicación usa dos bases de datos distintas:
 
 - **Cloud Firestore**: perfiles, nombres únicos, chats, mensajes, dispositivos y preferencias.
